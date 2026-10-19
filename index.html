@@ -337,6 +337,7 @@
       .brand { cursor: pointer; }
       .team-row { margin-top: 14px; }
       .team-row select { margin-top: 6px; }
+      .link-share { background: none; border: 0; padding: 0; color: var(--navy); font-weight: 600; font-size: 13px; text-decoration: underline; }
       .empty { padding: 28px 18px; border: 1.5px dashed #b9b5de; border-radius: 12px; text-align: center; color: var(--muted); }
       .empty strong { display: block; color: var(--ink); font-family: var(--font-display); font-size: 18px; margin-bottom: 4px; }
       .empty p { margin: 0; }
@@ -1104,6 +1105,7 @@
                 toast(err.message, true);
               }
             });
+            meta.appendChild(makeShareButton(a));
             meta.appendChild(del);
           }
           body.appendChild(meta);
@@ -2413,6 +2415,8 @@
         main.appendChild(h("span", {}, sub));
         main.appendChild(buildGroupPicker(m));
         if (m.phone) li.appendChild(h("a", { href: "tel:" + m.phone }, m.phone));
+        const removeBtn = removeButton(m);
+        if (removeBtn) li.appendChild(removeBtn);
         return li;
       }
 
@@ -2478,7 +2482,7 @@
             h("td", {}, roleLabel(m.role)),
             h("td", {}, m.level || "-"),
             h("td", {}, m.school || "-"),
-            h("td", {}, m.phone ? h("a", { href: "tel:" + m.phone }, m.phone) : "-"))
+            h("td", {}, m.phone ? h("a", { href: "tel:" + m.phone }, m.phone) : "-", removeButton(m)))
         );
         return h("div", { class: "table-wrap" },
           h("table", { class: "members-table" }, h("thead", {}, head), h("tbody", {}, body)));
@@ -3440,6 +3444,73 @@
         box.appendChild(
           h("div", { class: "team-row" }, h("label", {}, "Treasurer"), h("div", { class: "hint" }, me.full_name + " (you)"))
         );
+      }
+
+      // ---------- Share a notice on WhatsApp ----------
+      function whatsappText(a) {
+        const lines = ["*" + a.title + "*"];
+        if (a.message) lines.push("", a.message);
+        const onThisMac = ["localhost", "127.0.0.1"].indexOf(location.hostname) !== -1;
+        if (!onThisMac) lines.push("", "Read more: " + location.origin + "/");
+        lines.push("", "\u2014 " + ($("brandName").textContent || "MYF"));
+        return lines.join("\n");
+      }
+
+      async function shareNotice(a) {
+        const text = whatsappText(a);
+        try {
+          if (a.media_url && a.media_type !== "video" && navigator.canShare) {
+            const res = await fetch(a.media_url);
+            const blob = await res.blob();
+            const file = new File([blob], "notice.jpg", { type: blob.type || "image/jpeg" });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({ files: [file], text: text });
+              return;
+            }
+          }
+          if (navigator.share && /Android|iPhone|iPad/i.test(navigator.userAgent)) {
+            if (a.media_url && a.media_type === "video") toast("Attach the video yourself in WhatsApp.");
+            await navigator.share({ text: text });
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+        if (a.media_url) toast("Attach the picture or video yourself in WhatsApp.");
+        window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+      }
+
+      function makeShareButton(a) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "link-share";
+        b.textContent = "Share on WhatsApp";
+        b.addEventListener("click", () => shareNotice(a));
+        return b;
+      }
+
+      // ---------- Remove a member ----------
+      function canRemoveMember(m) {
+        if (!isStaff() || !me) return false;
+        if (m.id === me.id || m.role === "treasurer") return false;
+        return m.role === "member" || me.role === "treasurer";
+      }
+
+      function removeButton(m) {
+        if (!canRemoveMember(m)) return null;
+        return h("button", { type: "button", class: "link-danger", style: "margin-left: 12px", onclick: () => removeMember(m) }, "Remove");
+      }
+
+      async function removeMember(m) {
+        if (!confirm("Remove " + m.full_name + " from the fellowship?\n\nThey will no longer be able to log in and will leave the member lists. Attendance history is kept.")) return;
+        try {
+          await api("/members/" + m.id + "/remove/", { method: "POST" });
+          toast(m.full_name + " removed.");
+          await loadMembers();
+          updateDashboard();
+        } catch (err) {
+          toast(err.message, true);
+        }
       }
 
       // ---------- Login page picture ----------

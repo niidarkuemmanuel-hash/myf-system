@@ -544,3 +544,45 @@ def set_member_role(request, profile_id):
     return Response(
         {"profile": ProfileFullSerializer(profile).data, "stepped_down": stepped_down}
     )
+
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def remove_member(request, profile_id):
+    """Soft removal: the person cannot log in and leaves the lists. Records are kept."""
+    if not is_staff_member(request.user):
+        return Response(
+            {"error": "Only the chairman, secretary or treasurer can remove members."},
+            status=status.HTTP_403_FORBIDDEN,
+        )
+    try:
+        profile = Profile.objects.select_related("user").get(id=profile_id)
+    except Profile.DoesNotExist:
+        return Response({"error": "Not found."}, status=status.HTTP_404_NOT_FOUND)
+    if profile.user_id == request.user.id:
+        return Response(
+            {"error": "You cannot remove yourself."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+    if profile.role == "treasurer":
+        return Response(
+            {"error": "The treasurer cannot be removed."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+    if profile.role != "member" and request.user.profile.role != "treasurer":
+        return Response(
+            {"error": "Only the treasurer can remove the chairman or secretary."},
+            status=status.HTTP_403_FORBIDDEN,
+        )
+    if profile.status == "removed":
+        return Response(
+            {"error": "That person is already removed."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+    profile.status = "removed"
+    profile.role = "member"
+    profile.save()
+    profile.user.is_active = False
+    profile.user.save()
+    Token.objects.filter(user=profile.user).delete()
+    return Response({"removed": profile.full_name})

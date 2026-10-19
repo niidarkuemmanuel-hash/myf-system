@@ -15,6 +15,7 @@ class Profile(models.Model):
     STATUSES = [
         ("pending", "Pending approval"),
         ("approved", "Approved"),
+        ("removed", "Removed"),
     ]
 
     user = models.OneToOneField(

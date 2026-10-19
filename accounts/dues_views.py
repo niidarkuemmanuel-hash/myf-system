@@ -152,7 +152,7 @@ def item_rows(item):
     for p in item.payments.all():
         by_member.setdefault(p.member_id, []).append(p)
     rows = []
-    for m in item.members.select_related("group").order_by("full_name"):
+    for m in item.members.exclude(status="removed").select_related("group").order_by("full_name"):
         plist = by_member.get(m.id, [])
         paid = sum((p.amount for p in plist if p.method != "waived"), ZERO)
         waived = sum((p.amount for p in plist if p.method == "waived"), ZERO)

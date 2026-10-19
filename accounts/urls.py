@@ -9,6 +9,7 @@ urlpatterns = [
     path("members/", views.members),
     path("members/<int:profile_id>/group/", views.set_member_group),
     path("members/<int:profile_id>/role/", views.set_member_role),
+    path("members/<int:profile_id>/remove/", views.remove_member),
     path("pending/", views.pending),
     path("approve/<int:profile_id>/", views.approve),
     path("announcements/", views.announcements),
