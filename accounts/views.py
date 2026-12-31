@@ -60,6 +60,8 @@ def login(request):
             status=status.HTTP_403_FORBIDDEN,
         )
     token, _ = Token.objects.get_or_create(user=user)
+    request.session.cycle_key()
+    request.session["media_access"] = token.key
     return Response(
         {"token": token.key, "profile": ProfileFullSerializer(user.profile).data}
     )
@@ -209,8 +211,15 @@ def approve(request, profile_id):
         profile = Profile.objects.get(id=profile_id)
     except Profile.DoesNotExist:
         return Response({"error": "Not found."}, status=status.HTTP_404_NOT_FOUND)
-    profile.status = "approved"
-    profile.save()
+    updated = Profile.objects.filter(
+        pk=profile_id, status="pending", user__is_active=True
+    ).update(status="approved")
+    if not updated:
+        return Response(
+            {"error": "Only active, pending sign-ups can be approved."},
+            status=status.HTTP_409_CONFLICT,
+        )
+    profile.refresh_from_db()
     return Response(ProfileFullSerializer(profile).data)
 
 
@@ -407,11 +416,12 @@ def my_attendance(request):
         )
     profile = request.user.profile
     records = AttendanceRecord.objects.all()
+    present_ids = set(profile.attended.values_list("pk", flat=True))
     rows = [
         {
             "event": r.event,
             "date": r.date,
-            "present": r.present.filter(id=profile.id).exists(),
+            "present": r.pk in present_ids,
         }
         for r in records
     ]
@@ -586,3 +596,11 @@ def remove_member(request, profile_id):
     profile.user.save()
     Token.objects.filter(user=profile.user).delete()
     return Response({"removed": profile.full_name})
+
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def logout(request):
+    request.auth.delete()
+    request.session.pop("media_access", None)
+    return Response(status=204)
