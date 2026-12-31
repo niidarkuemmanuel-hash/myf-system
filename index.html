@@ -473,6 +473,16 @@ button.memory {display:block;background:#191747;border:0;padding:0;overflow:hidd
 #birthdayForm input[type=checkbox]{width:auto}
 @media(max-width:620px){#panel-home .tiles{grid-template-columns:1fr}#panel-home .tile,#panel-home .greeting{padding:17px}}
 @media(max-width:430px){#tabs .more-btn{max-width:84px;padding-inline:4px}#moreLabel{overflow:hidden;text-overflow:ellipsis}#tabs>button{padding-inline:5px;font-size:13px}}
+
+#filters {display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:12px 0}
+#filters label{flex:1 1 150px;min-width:0;margin:0}
+#filters input,#filters select{width:100%;min-width:0}
+#reportResults .sheet{overflow:auto}
+#reportResults table{width:100%;border-collapse:collapse;font-size:14px}
+#reportResults td,#reportResults th{padding:12px 10px;border-bottom:1px solid #dedfea;text-align:left;white-space:nowrap}
+#reportResults th{background:#f4f4fa;color:#343365}
+#reportResults .stat b{font-size:clamp(18px,2vw,25px);overflow-wrap:anywhere}
+#reportResults .stats{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}
 </style>
   </head>
   <body>
@@ -577,6 +587,7 @@ button.memory {display:block;background:#191747;border:0;padding:0;overflow:hidd
                 <div class="more-title">Admin</div>
                 <button type="button" data-tab="approvals">Approvals <span class="badge" id="pendingBadge" hidden>0</span></button>
                 <button type="button" data-tab="dashboard">Dashboard</button>
+                <button type="button" data-tab="reports">Reports</button>
                 <button type="button" data-tab="dues" class="treasurer-only" hidden>Dues</button>
                 <button type="button" data-tab="team" class="treasurer-only" hidden>Admin team</button>
               </div>
@@ -721,6 +732,21 @@ button.memory {display:block;background:#191747;border:0;padding:0;overflow:hidd
         </section>
 
         <!-- Dashboard -->
+        <section class="panel" id="panel-reports" hidden>
+          <div class="panel-head"><h2>Executive reports</h2></div>
+          <div class="sheet">
+            <form id="filters">
+              <label>Report<select id="reportKind"><option value="attendance">Attendance</option><option value="finance" class="treasurer-only" hidden>Finance</option></select></label>
+              <label>From<input type="date" id="rangeStart"></label>
+              <label>Through<input type="date" id="rangeEnd"></label>
+              <button class="btn primary">Apply</button>
+              <button class="btn" type="reset">All dates</button>
+            </form>
+            <p id="scopeNote" class="hint"></p>
+            <button id="reportDownload" class="btn primary" disabled>Download Excel</button>
+          </div>
+          <div id="reportResults" aria-live="polite"></div>
+        </section>
         <section class="panel" id="panel-dashboard" hidden>
           <div class="panel-head"><h2>Dashboard</h2></div>
           <div class="stats">
@@ -1150,6 +1176,11 @@ button.memory {display:block;background:#191747;border:0;padding:0;overflow:hidd
       });
 
       function logout() {
+        reportVersion++;
+        $("reportResults").replaceChildren();
+        $("reportKind").value="attendance";
+        $("rangeStart").value=$("rangeEnd").value="";
+        $("reportDownload").disabled=true;
         homeVersion++;
         $("birthdayForm").reset();
         $("overview").replaceChildren();
@@ -1184,6 +1215,7 @@ button.memory {display:block;background:#191747;border:0;padding:0;overflow:hidd
           loadMyDues().catch((e) => toast(e.message, true));
         }
         if(name==="home") drawHome();
+        if(name==="reports" && isStaff()) runReport();
         if(name==="attendance") loadMyAttendance().catch(e=>toast(e.message,true));
         if(name==="notices") loadAnnouncements().catch(e=>toast(e.message,true));
         if(name==="settings") birthdaySettings();
@@ -3214,8 +3246,8 @@ button.memory {display:block;background:#191747;border:0;padding:0;overflow:hidd
       }
 
       // ---------- Menu and About page ----------
-      const MORE_TABS = ["team", "mydues", "settings", "approvals", "dashboard", "dues"];
-      const MORE_LABELS = { team: "Admin team", mydues: "My dues", settings: "Settings", about: "About us", approvals: "Approvals", dashboard: "Dashboard", dues: "Dues", attendance: "Attendance", programs: "Programs" };
+      const MORE_TABS = ["reports", "team", "mydues", "settings", "approvals", "dashboard", "dues"];
+      const MORE_LABELS = { reports:"Reports", team: "Admin team", mydues: "My dues", settings: "Settings", about: "About us", approvals: "Approvals", dashboard: "Dashboard", dues: "Dues", attendance: "Attendance", programs: "Programs" };
       const smallScreen = window.matchMedia("(max-width: 720px)");
       let currentTab = "notices";
 
@@ -3990,6 +4022,63 @@ button.memory {display:block;background:#191747;border:0;padding:0;overflow:hidd
           return ["Today and the next 7 days",lines.length?lines:[own?"No upcoming birthdays.":"Add your birthday in Settings."]];
         });
       }
+
+      let reportVersion=0;
+      function reportPath(){
+        const params=new URLSearchParams({start:$("rangeStart").value,end:$("rangeEnd").value});
+        return "/reports/"+$("reportKind").value+"/?"+params;
+      }
+      async function runReport(){
+        const version=++reportVersion;
+        const finance=$("reportKind").value==="finance";
+        const box=$("reportResults");
+        $("scopeNote").textContent=finance
+          ?"Dates filter receipts and waivers. Current balances cover all dates for current assignments. Excel includes individual transactions."
+          :"Dates include both endpoints. Percentages use all meetings in the period, including those before a member joined. Excel includes the attendance register.";
+        $("reportDownload").disabled=true;
+        box.textContent="Preparing report…";
+        try{
+          const data=await api(reportPath());
+          if(version!==reportVersion)return;
+          const sessions=data.Meetings?.slice(1)||[];
+          const visits=sessions.reduce((n,row)=>n+row[2],0);
+          const totals=data["Period totals"]?.at(-1);
+          const stats=finance?
+            [[money(totals[1]),"Received"],[money(totals[2]),"Waived"],
+             [money(data["Current balances"].slice(1).reduce((n,row)=>n+Number(row[5]),0)),"Outstanding · all dates"]]:
+            [[sessions.length,"Meetings"],[visits,"Total visits"],[sessions.length?(visits/sessions.length).toFixed(1):"—","Average present"]];
+          box.replaceChildren(h("div",{class:"stats"},stats.map(([value,label])=>statBox(String(value),label))));
+          for(const [name,[headers,...rows]] of Object.entries(data)){
+            const cell=(v,j)=>v==null?"—":finance&&j>=(name==="Current balances"?2:1)?money(v):String(v);
+            box.append(h("div",{class:"sheet",tabindex:"0"},
+              h("h3",{},name),
+              rows.length?h("table",{},
+                h("thead",{},h("tr",{},headers.map(label=>h("th",{scope:"col"},label)))),
+                h("tbody",{},rows.map(row=>h("tr",{},row.map((v,j)=>h("td",{},cell(v,j))))))):
+                h("p",{},"No records to display.")));
+          }
+          $("reportDownload").disabled=false;
+        }catch(e){if(version===reportVersion)box.textContent=e.message;}
+      }
+      $("filters").onsubmit=e=>{e.preventDefault();runReport();};
+      $("filters").oninput=()=>{reportVersion++;$("reportResults").textContent="Apply your filters to refresh the report.";$("reportDownload").disabled=true;};
+      $("reportKind").onchange=runReport;
+      $("filters").onreset=e=>{e.preventDefault();$("rangeStart").value=$("rangeEnd").value="";runReport();};
+      $("reportDownload").onclick=async()=>{
+        const version=reportVersion;
+        $("reportDownload").disabled=true;
+        try{
+          const response=await fetch(API+reportPath()+"&download=xlsx",{headers:{Authorization:"Token "+token}});
+          if(!response.ok)throw Error("Cannot download this report. Check your access and dates.");
+          const blob=await response.blob();
+          if(version!==reportVersion)return;
+          const url=URL.createObjectURL(blob);
+          const link=h("a",{href:url,download:"MYF-"+$("reportKind").value+".xlsx"});
+          link.click();
+          setTimeout(()=>URL.revokeObjectURL(url),30000);
+        }catch(e){toast(e.message,true);}
+        finally{if(version===reportVersion)$("reportDownload").disabled=false;}
+      };
       // ---------- Start ----------
       loadSite();
       loadGroups();
