@@ -60,6 +60,8 @@ def login(request):
             status=status.HTTP_403_FORBIDDEN,
         )
     token, _ = Token.objects.get_or_create(user=user)
+    request.session.cycle_key()
+    request.session["media_access"] = token.key
     return Response(
         {"token": token.key, "profile": ProfileFullSerializer(user.profile).data}
     )
@@ -594,3 +596,11 @@ def remove_member(request, profile_id):
     profile.user.save()
     Token.objects.filter(user=profile.user).delete()
     return Response({"removed": profile.full_name})
+
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def logout(request):
+    request.auth.delete()
+    request.session.pop("media_access", None)
+    return Response(status=204)

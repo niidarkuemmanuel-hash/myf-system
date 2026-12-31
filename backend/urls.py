@@ -1,6 +1,6 @@
-from accounts.public import landing, publish
 from django.conf import settings
-from django.conf.urls.static import static
+from accounts.media import uploaded_file
+from accounts.public import landing, publish
 from django.contrib import admin
 from django.urls import include, path
 from django.http import FileResponse
@@ -19,6 +19,7 @@ def logo(request):
 
 
 urlpatterns = [
+    path("media/<path:name>", uploaded_file),
     path("", landing),
     path("portal/", homepage),
     path("api/public-entries/", publish),
@@ -30,5 +31,3 @@ urlpatterns = [
     path("api/", include("accounts.urls")),
 ]
 
-if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

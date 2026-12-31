@@ -1196,7 +1196,11 @@ button.memory {display:block;background:#191747;border:0;padding:0;overflow:hidd
         $("authView").hidden = false;
         showAuthTab("login");
       }
-      $("logoutBtn").addEventListener("click", logout);
+      $("logoutBtn").addEventListener("click", async () => {
+        try { await api("/logout/", {method:"POST"}); }
+        catch (err) { logout(); authMessage("Local logout only. Server logout could not be confirmed.", true); return; }
+        logout();
+      });
 
       // ---------- Tabs ----------
       function showTab(name) {

@@ -7,6 +7,7 @@ urlpatterns = [
     path("birthdays/", birthdays.birthdays),
     path("signup/", views.signup),
     path("login/", views.login),
+    path("logout/", views.logout),
     path("me/", views.me),
     path("members/", views.members),
     path("members/<int:profile_id>/group/", views.set_member_group),
