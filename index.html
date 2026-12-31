@@ -430,7 +430,28 @@
         .auth { padding:22px 5vw; gap:18px; }
       }
       @media(max-width:380px){.tabs {padding:0 5px;justify-content:space-between}.tabs button {font-size:13px;padding-inline:5px}}
-    </style>
+    
+body:has(#panel-about:not([hidden])) {background:#f8f5ee}
+#panel-about .panel-head {display:none}
+.sanctuary {position:relative;isolation:isolate;background:linear-gradient(110deg,#100f30,#352975);background-color:#1b1949;border-radius:19px 19px 0 0;color:white;overflow:hidden;padding:clamp(24px,5vw,50px);padding-right:40%;border-bottom:4px solid #e8b559}
+.sanctuary:after {content:"";position:absolute;z-index:-1;width:46%;aspect-ratio:1;top:50%;right:-5%;transform:translateY(-50%);background:center/contain no-repeat url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0yMTAgLTIxMCA0MjAgNDIwIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImciPjxzdG9wIHN0b3AtY29sb3I9IiNmZmU4YTEiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjYmE2MzQ1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNDcyMzQ5Ii8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PGcgc3Ryb2tlPSIjZTRiODZhIiBmaWxsPSIjMTcxOTQ0Ij48Y2lyY2xlIHI9IjIwNyIvPjxjaXJjbGUgcj0iMjAxIi8+PGNpcmNsZSByPSIxODYiLz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgwKSI+PHBhdGggZD0iTTAgLTE5N0wxMSAtMTkyTDAgLTE4N0wtMTEgLTE5MloiIGZpbGw9IiNkYjk4NTAiLz48cGF0aCBkPSJNMCAtMTgxIFE0MCAtMTU3IDAgLTc4IFEtNDAgLTE1NyAwIC0xODEiIGZpbGw9IiM2MjU0YTgiLz48cGF0aCBkPSJNMCAtMTYzTDEwIC0xNDFMMCAtOTJMLTEwIC0xNDFaIiBmaWxsPSIjZjRiNDViIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDE1KSI+PHBhdGggZD0iTTAgLTE5N0wxMSAtMTkyTDAgLTE4N0wtMTEgLTE5MloiIGZpbGw9IiNkYjk4NTAiLz48cGF0aCBkPSJNMCAtMTgxIFE0MCAtMTU3IDAgLTc4IFEtNDAgLTE1NyAwIC0xODEiIGZpbGw9IiMyNDNkNzkiLz48cGF0aCBkPSJNMCAtMTYzTDEwIC0xNDFMMCAtOTJMLTEwIC0xNDFaIiBmaWxsPSIjNTQ4NGFmIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDMwKSI+PHBhdGggZD0iTTAgLTE5N0wxMSAtMTkyTDAgLTE4N0wtMTEgLTE5MloiIGZpbGw9IiNkYjk4NTAiLz48cGF0aCBkPSJNMCAtMTgxIFE0MCAtMTU3IDAgLTc4IFEtNDAgLTE1NyAwIC0xODEiIGZpbGw9IiM5NzQ3NjIiLz48cGF0aCBkPSJNMCAtMTYzTDEwIC0xNDFMMCAtOTJMLTEwIC0xNDFaIiBmaWxsPSIjZjRiNDViIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDQ1KSI+PHBhdGggZD0iTTAgLTE5N0wxMSAtMTkyTDAgLTE4N0wtMTEgLTE5MloiIGZpbGw9IiNkYjk4NTAiLz48cGF0aCBkPSJNMCAtMTgxIFE0MCAtMTU3IDAgLTc4IFEtNDAgLTE1NyAwIC0xODEiIGZpbGw9IiMyNDU4NzciLz48cGF0aCBkPSJNMCAtMTYzTDEwIC0xNDFMMCAtOTJMLTEwIC0xNDFaIiBmaWxsPSIjNTQ4NGFmIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDYwKSI+PHBhdGggZD0iTTAgLTE5N0wxMSAtMTkyTDAgLTE4N0wtMTEgLTE5MloiIGZpbGw9IiNkYjk4NTAiLz48cGF0aCBkPSJNMCAtMTgxIFE0MCAtMTU3IDAgLTc4IFEtNDAgLTE1NyAwIC0xODEiIGZpbGw9IiM2MjU0YTgiLz48cGF0aCBkPSJNMCAtMTYzTDEwIC0xNDFMMCAtOTJMLTEwIC0xNDFaIiBmaWxsPSIjZjRiNDViIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDc1KSI+PHBhdGggZD0iTTAgLTE5N0wxMSAtMTkyTDAgLTE4N0wtMTEgLTE5MloiIGZpbGw9IiNkYjk4NTAiLz48cGF0aCBkPSJNMCAtMTgxIFE0MCAtMTU3IDAgLTc4IFEtNDAgLTE1NyAwIC0xODEiIGZpbGw9IiMyNDNkNzkiLz48cGF0aCBkPSJNMCAtMTYzTDEwIC0xNDFMMCAtOTJMLTEwIC0xNDFaIiBmaWxsPSIjNTQ4NGFmIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDkwKSI+PHBhdGggZD0iTTAgLTE5N0wxMSAtMTkyTDAgLTE4N0wtMTEgLTE5MloiIGZpbGw9IiNkYjk4NTAiLz48cGF0aCBkPSJNMCAtMTgxIFE0MCAtMTU3IDAgLTc4IFEtNDAgLTE1NyAwIC0xODEiIGZpbGw9IiM5NzQ3NjIiLz48cGF0aCBkPSJNMCAtMTYzTDEwIC0xNDFMMCAtOTJMLTEwIC0xNDFaIiBmaWxsPSIjZjRiNDViIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDEwNSkiPjxwYXRoIGQ9Ik0wIC0xOTdMMTEgLTE5MkwwIC0xODdMLTExIC0xOTJaIiBmaWxsPSIjZGI5ODUwIi8+PHBhdGggZD0iTTAgLTE4MSBRNDAgLTE1NyAwIC03OCBRLTQwIC0xNTcgMCAtMTgxIiBmaWxsPSIjMjQ1ODc3Ii8+PHBhdGggZD0iTTAgLTE2M0wxMCAtMTQxTDAgLTkyTC0xMCAtMTQxWiIgZmlsbD0iIzU0ODRhZiIvPjwvZz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgxMjApIj48cGF0aCBkPSJNMCAtMTk3TDExIC0xOTJMMCAtMTg3TC0xMSAtMTkyWiIgZmlsbD0iI2RiOTg1MCIvPjxwYXRoIGQ9Ik0wIC0xODEgUTQwIC0xNTcgMCAtNzggUS00MCAtMTU3IDAgLTE4MSIgZmlsbD0iIzYyNTRhOCIvPjxwYXRoIGQ9Ik0wIC0xNjNMMTAgLTE0MUwwIC05MkwtMTAgLTE0MVoiIGZpbGw9IiNmNGI0NWIiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMTM1KSI+PHBhdGggZD0iTTAgLTE5N0wxMSAtMTkyTDAgLTE4N0wtMTEgLTE5MloiIGZpbGw9IiNkYjk4NTAiLz48cGF0aCBkPSJNMCAtMTgxIFE0MCAtMTU3IDAgLTc4IFEtNDAgLTE1NyAwIC0xODEiIGZpbGw9IiMyNDNkNzkiLz48cGF0aCBkPSJNMCAtMTYzTDEwIC0xNDFMMCAtOTJMLTEwIC0xNDFaIiBmaWxsPSIjNTQ4NGFmIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDE1MCkiPjxwYXRoIGQ9Ik0wIC0xOTdMMTEgLTE5MkwwIC0xODdMLTExIC0xOTJaIiBmaWxsPSIjZGI5ODUwIi8+PHBhdGggZD0iTTAgLTE4MSBRNDAgLTE1NyAwIC03OCBRLTQwIC0xNTcgMCAtMTgxIiBmaWxsPSIjOTc0NzYyIi8+PHBhdGggZD0iTTAgLTE2M0wxMCAtMTQxTDAgLTkyTC0xMCAtMTQxWiIgZmlsbD0iI2Y0YjQ1YiIvPjwvZz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgxNjUpIj48cGF0aCBkPSJNMCAtMTk3TDExIC0xOTJMMCAtMTg3TC0xMSAtMTkyWiIgZmlsbD0iI2RiOTg1MCIvPjxwYXRoIGQ9Ik0wIC0xODEgUTQwIC0xNTcgMCAtNzggUS00MCAtMTU3IDAgLTE4MSIgZmlsbD0iIzI0NTg3NyIvPjxwYXRoIGQ9Ik0wIC0xNjNMMTAgLTE0MUwwIC05MkwtMTAgLTE0MVoiIGZpbGw9IiM1NDg0YWYiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMTgwKSI+PHBhdGggZD0iTTAgLTE5N0wxMSAtMTkyTDAgLTE4N0wtMTEgLTE5MloiIGZpbGw9IiNkYjk4NTAiLz48cGF0aCBkPSJNMCAtMTgxIFE0MCAtMTU3IDAgLTc4IFEtNDAgLTE1NyAwIC0xODEiIGZpbGw9IiM2MjU0YTgiLz48cGF0aCBkPSJNMCAtMTYzTDEwIC0xNDFMMCAtOTJMLTEwIC0xNDFaIiBmaWxsPSIjZjRiNDViIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDE5NSkiPjxwYXRoIGQ9Ik0wIC0xOTdMMTEgLTE5MkwwIC0xODdMLTExIC0xOTJaIiBmaWxsPSIjZGI5ODUwIi8+PHBhdGggZD0iTTAgLTE4MSBRNDAgLTE1NyAwIC03OCBRLTQwIC0xNTcgMCAtMTgxIiBmaWxsPSIjMjQzZDc5Ii8+PHBhdGggZD0iTTAgLTE2M0wxMCAtMTQxTDAgLTkyTC0xMCAtMTQxWiIgZmlsbD0iIzU0ODRhZiIvPjwvZz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgyMTApIj48cGF0aCBkPSJNMCAtMTk3TDExIC0xOTJMMCAtMTg3TC0xMSAtMTkyWiIgZmlsbD0iI2RiOTg1MCIvPjxwYXRoIGQ9Ik0wIC0xODEgUTQwIC0xNTcgMCAtNzggUS00MCAtMTU3IDAgLTE4MSIgZmlsbD0iIzk3NDc2MiIvPjxwYXRoIGQ9Ik0wIC0xNjNMMTAgLTE0MUwwIC05MkwtMTAgLTE0MVoiIGZpbGw9IiNmNGI0NWIiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMjI1KSI+PHBhdGggZD0iTTAgLTE5N0wxMSAtMTkyTDAgLTE4N0wtMTEgLTE5MloiIGZpbGw9IiNkYjk4NTAiLz48cGF0aCBkPSJNMCAtMTgxIFE0MCAtMTU3IDAgLTc4IFEtNDAgLTE1NyAwIC0xODEiIGZpbGw9IiMyNDU4NzciLz48cGF0aCBkPSJNMCAtMTYzTDEwIC0xNDFMMCAtOTJMLTEwIC0xNDFaIiBmaWxsPSIjNTQ4NGFmIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDI0MCkiPjxwYXRoIGQ9Ik0wIC0xOTdMMTEgLTE5MkwwIC0xODdMLTExIC0xOTJaIiBmaWxsPSIjZGI5ODUwIi8+PHBhdGggZD0iTTAgLTE4MSBRNDAgLTE1NyAwIC03OCBRLTQwIC0xNTcgMCAtMTgxIiBmaWxsPSIjNjI1NGE4Ii8+PHBhdGggZD0iTTAgLTE2M0wxMCAtMTQxTDAgLTkyTC0xMCAtMTQxWiIgZmlsbD0iI2Y0YjQ1YiIvPjwvZz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgyNTUpIj48cGF0aCBkPSJNMCAtMTk3TDExIC0xOTJMMCAtMTg3TC0xMSAtMTkyWiIgZmlsbD0iI2RiOTg1MCIvPjxwYXRoIGQ9Ik0wIC0xODEgUTQwIC0xNTcgMCAtNzggUS00MCAtMTU3IDAgLTE4MSIgZmlsbD0iIzI0M2Q3OSIvPjxwYXRoIGQ9Ik0wIC0xNjNMMTAgLTE0MUwwIC05MkwtMTAgLTE0MVoiIGZpbGw9IiM1NDg0YWYiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMjcwKSI+PHBhdGggZD0iTTAgLTE5N0wxMSAtMTkyTDAgLTE4N0wtMTEgLTE5MloiIGZpbGw9IiNkYjk4NTAiLz48cGF0aCBkPSJNMCAtMTgxIFE0MCAtMTU3IDAgLTc4IFEtNDAgLTE1NyAwIC0xODEiIGZpbGw9IiM5NzQ3NjIiLz48cGF0aCBkPSJNMCAtMTYzTDEwIC0xNDFMMCAtOTJMLTEwIC0xNDFaIiBmaWxsPSIjZjRiNDViIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDI4NSkiPjxwYXRoIGQ9Ik0wIC0xOTdMMTEgLTE5MkwwIC0xODdMLTExIC0xOTJaIiBmaWxsPSIjZGI5ODUwIi8+PHBhdGggZD0iTTAgLTE4MSBRNDAgLTE1NyAwIC03OCBRLTQwIC0xNTcgMCAtMTgxIiBmaWxsPSIjMjQ1ODc3Ii8+PHBhdGggZD0iTTAgLTE2M0wxMCAtMTQxTDAgLTkyTC0xMCAtMTQxWiIgZmlsbD0iIzU0ODRhZiIvPjwvZz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgzMDApIj48cGF0aCBkPSJNMCAtMTk3TDExIC0xOTJMMCAtMTg3TC0xMSAtMTkyWiIgZmlsbD0iI2RiOTg1MCIvPjxwYXRoIGQ9Ik0wIC0xODEgUTQwIC0xNTcgMCAtNzggUS00MCAtMTU3IDAgLTE4MSIgZmlsbD0iIzYyNTRhOCIvPjxwYXRoIGQ9Ik0wIC0xNjNMMTAgLTE0MUwwIC05MkwtMTAgLTE0MVoiIGZpbGw9IiNmNGI0NWIiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMzE1KSI+PHBhdGggZD0iTTAgLTE5N0wxMSAtMTkyTDAgLTE4N0wtMTEgLTE5MloiIGZpbGw9IiNkYjk4NTAiLz48cGF0aCBkPSJNMCAtMTgxIFE0MCAtMTU3IDAgLTc4IFEtNDAgLTE1NyAwIC0xODEiIGZpbGw9IiMyNDNkNzkiLz48cGF0aCBkPSJNMCAtMTYzTDEwIC0xNDFMMCAtOTJMLTEwIC0xNDFaIiBmaWxsPSIjNTQ4NGFmIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDMzMCkiPjxwYXRoIGQ9Ik0wIC0xOTdMMTEgLTE5MkwwIC0xODdMLTExIC0xOTJaIiBmaWxsPSIjZGI5ODUwIi8+PHBhdGggZD0iTTAgLTE4MSBRNDAgLTE1NyAwIC03OCBRLTQwIC0xNTcgMCAtMTgxIiBmaWxsPSIjOTc0NzYyIi8+PHBhdGggZD0iTTAgLTE2M0wxMCAtMTQxTDAgLTkyTC0xMCAtMTQxWiIgZmlsbD0iI2Y0YjQ1YiIvPjwvZz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgzNDUpIj48cGF0aCBkPSJNMCAtMTk3TDExIC0xOTJMMCAtMTg3TC0xMSAtMTkyWiIgZmlsbD0iI2RiOTg1MCIvPjxwYXRoIGQ9Ik0wIC0xODEgUTQwIC0xNTcgMCAtNzggUS00MCAtMTU3IDAgLTE4MSIgZmlsbD0iIzI0NTg3NyIvPjxwYXRoIGQ9Ik0wIC0xNjNMMTAgLTE0MUwwIC05MkwtMTAgLTE0MVoiIGZpbGw9IiM1NDg0YWYiLz48L2c+PGNpcmNsZSByPSI4NSIvPjxjaXJjbGUgcj0iNzgiIGZpbGw9InVybCgjZykiLz48cGF0aCBmaWxsPSIjZmZmMmJiIiBkPSJNLTcgLTU1SDdWLTI0SDM4Vi0xMUg3VjU1SC03Vi0xMUgtMzhWLTI0SC03WiIvPjwvZz48L3N2Zz4=)}
+.sanctuary small,.ways small,.scripture cite {font:700 11px/1.6 var(--font-display);letter-spacing:2px;text-transform:uppercase;color:#ffd889}
+.sanctuary h2,.ways h3,.scripture {font:normal clamp(34px,5vw,54px)/1.05 Georgia,serif;letter-spacing:-.03em;margin:15px 0;color:inherit}
+.sanctuary p {color:#e6e4ff;line-height:1.65;margin:0 0 18px}
+.sanctuary strong {color:#ffda90;font:italic 20px/1.4 Georgia,serif}
+#aboutBox .quick {background:white;border-radius:0 0 16px 16px;gap:0;overflow:hidden;box-shadow:0 6px 25px #291c4510}
+#aboutBox .quick button {border-radius:0;border-width:0 1px 0 0}
+.ways {margin:38px 0 30px;color:#201d49}
+.ways small {color:#865728}
+.ways h3 {font-size:clamp(30px,4vw,40px);margin:6px 0 22px}
+.pillars {display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.pillars article {border-top:1px solid #c9ac78;padding-top:16px}
+.pillars strong {font: bold 22px Georgia,serif}
+.pillars p {margin:9px 0;color:#474458;line-height:1.65}
+.scripture {background:#272355;color:#fff6dd;text-align:center;padding:28px 20px;font-size:clamp(21px,3vw,28px);line-height:1.35;font-style:italic;border-radius:16px;margin:12px 0 28px}
+.scripture cite {display:block;margin-top:12px}
+@media(max-width:700px){.pillars{grid-template-columns:1fr;gap:10px}.sanctuary{padding:26px 20px}.sanctuary:after{width:180px;right:-56px;top:0;transform:translateY(-30%)}.sanctuary small{display:block;max-width:53%;min-height:90px}.sanctuary h2{font-size:33px}.sanctuary strong{font-size:17px}}
+</style>
   </head>
   <body>
     <!-- ================= LOGIN / SIGN UP ================= -->
@@ -3192,18 +3213,29 @@
         const add = (node) => { if (node) box.appendChild(node); };
         const pics = (section) => a.photos.filter((p) => p.section === section);
 
-        add(h("div", { class: "about-hero" },
-          h("img", { src: "logo.jpg", alt: "" }),
-          h("div", {}, h("h3", {}, fellowshipName(a.name)), a.motto.length ? h("p", {}, a.motto.join("  \u2022  ")) : null)));
-
+        add(h("div", {class:"sanctuary"},
+          h("small",{},fellowshipName(a.name)+" · Adabraka"),
+          h("h2",{},"Methodist Youth Fellowship"),
+          h("p",{},"Welcome to the youth fellowship of Rev. Ernest Bruce Memorial Methodist Church. Here in Adabraka, we grow in faith, build friendships and serve our community together."),
+          h("strong",{},a.motto.join("  "))));
         add(h("div", { class: "quick" },
           [["notices", "Notices"], ["programs", "Programs"], ["mydues", "My dues"]].map(([tab, label]) =>
             h("button", { type: "button", onclick: () => showTab(tab) }, label, h("span", { "aria-hidden": "true" }, "→")))));
+        add(h("div",{class:"ways"},
+          h("small",{},"About us"),
+          h("h3",{},"Our motto in practice"),
+          h("div",{class:"pillars"},[
+            ["We work.", "From setting up for a meeting to helping a neighbour, every member has a gift to share."],
+            ["We witness.", "Share what Christ has done in your life, invite a friend and make time to listen to their story."],
+            ["We worship.", "Join your voice with others in prayer and song. Bring your questions as we explore Scripture together."]
+          ].map(([title,copy])=>h("article",{},h("strong",{},title),h("p",{},copy))))));
+        add(h("blockquote",{class:"scripture"},"“Let no man despise thy youth”",h("cite",{},"1 Timothy 4:12 · KJV")));
+        add(h("p",{class:"panel-sub",style:"margin-bottom:18px"}, "Fellowship register · " + $("aboutSub").textContent));
         const source = (href, label) => h("a", { href, target: "_blank", rel: "noopener noreferrer" }, label + "");
         add(h("div", { class: "church" },
           h("article", {}, h("div", { class: "kicker" }, "Our church"),
             h("h3", {}, "Rev. Ernest Bruce Memorial Methodist Church"),
-            h("p", {}, "Our church began in 1919 as Adabraka Methodist Church. S. B. Addy laid its foundation stone. Today, we gather here as the Methodist Youth Fellowship."),
+            h("p", {}, "Our church began in 1919 as Adabraka Methodist Church. S. B. Addy laid its foundation stone. Our fellowship is part of this church community."),
             source("https://www.graphic.com.gh/features/features/ghana-news-rev-ernest-bruce-memorial-methodist-church-celebrates-centenary-anniversary.html", "Read the centenary story")),
           h("article", {}, h("div", { class: "kicker" }, "Church worship · Adabraka"),
             h("h3", {}, "8:30 am – 10:30 am"),
