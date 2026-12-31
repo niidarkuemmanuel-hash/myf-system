@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#231b68" />
-    <title>Rev. Ebmmc MYF</title>
+    <title>EBMMC MYF</title>
     <link rel="icon" href="logo.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -359,28 +359,113 @@
         @keyframes rise { to { opacity: 1; transform: none; } }
         .toast { transition: opacity 0.2s, transform 0.2s; }
       }
+    
+      /* Fellowship identity and portal layout */
+      :root { --navy:#211c60; --ink:#191936; --yellow:#ffdd63; --line:#e0e1ec; --paper:#f4f5fa; --muted:#585e76; }
+      .auth { position:relative; isolation:isolate; background:linear-gradient(115deg,#100e3afa,#272065dd 52%,#16143ce8),var(--login-photo,none) center/cover,#221b60; padding:64px max(6vw,calc((100vw - 1160px)/2)); gap:6vw; grid-template-columns:1fr minmax(380px,460px); }
+      .window { position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
+      .window svg { position:absolute; width:clamp(640px,67vw,1100px); right:14%; bottom:-19%; opacity:.67; }
+      .identity { display:flex; gap:15px; align-items:center; }
+      .identity strong { font-size:20px; letter-spacing:-.6px; }
+      .identity small { display:block; font-size:13px; color:#e0dff4; }
+      .auth-logo { width:60px;height:60px; }
+      .auth-hero h1 { margin:clamp(38px,6vh,85px) 0 0; color:white; font-size:clamp(48px,6.1vw,88px); letter-spacing:-.055em; line-height:1; overflow-wrap:anywhere; }
+      #authMotto span { padding:0; }
+      #authMotto span:last-child { color:var(--yellow); font-family:Georgia,serif; font-weight:400; font-style:italic; letter-spacing:-.045em; }
+      .auth-hero p { font-size:16px; line-height:1.65; max-width:42ch; color:#e6e4fb; }
+      .society { display:block; border-top:1px solid #ffffff40; padding-top:20px; margin-top:40px; color:white; text-decoration:none; font-size:14px; max-width:420px; }
+      .society:hover { text-decoration:underline; }
+      .society small { color:var(--yellow); font-size:11px; font-weight:700; letter-spacing:2px; display:block; margin-bottom:6px; }
+      .auth-card { padding:clamp(24px,3vw,44px); max-width:none; box-shadow:0 28px 85px #08042455; border-radius:22px; }
+      .auth-card :focus-visible { outline:3px solid #5752b6; outline-offset:2px; }
+      .kicker { color:#57519c; font-weight:700; font-size:11px; letter-spacing:2px; text-transform:uppercase; }
+      .auth-card h2 { font-size:clamp(26px,3vw,36px); letter-spacing:-1.5px; margin:5px 0 20px; line-height:1.15; }
+      .auth-card .seg { margin-bottom:22px; }
+      .auth-card .seg button.on { background:white; color:var(--navy); box-shadow:0 2px 6px #19145318; }
+      input,select,textarea { border-color:#cdd0df; border-radius:10px; }
+      .pass-wrap { position:relative; }
+      .pass-wrap input { padding-right:72px; }
+      .pass-wrap button { position:absolute; right:5px; bottom:5px; height:38px; background:transparent; color:var(--navy); font-size:13px; font-weight:700; border:0; padding:0 12px; }
+      .btn.primary { color:#fff; background:#342a8b; }
+      .auth-card .btn.primary { background:var(--navy); }
+      .auth-card .btn.primary:hover { background:#393192; }
+      .auth-card .msg:empty { display:none; }
+      .topbar { box-shadow:0 3px 14px #10103b16; }
+      .tabs button.active::after { width:65%; height:4px; border:0; border-radius:6px 6px 0 0; background:var(--yellow); }
+      .sheet,.notice,.stats,.empty,.group-card { background:white; border:1px solid var(--line); border-radius:16px; box-shadow:0 4px 14px #1c184407; }
+      .notice { padding:20px; }
+      .panel-head { margin:8px 0 22px; }
+      .panel-head h2 { letter-spacing:-.04em; }
+      .about-hero { background:linear-gradient(110deg,#191642,#372d8f); padding:28px; border-radius:18px; margin-bottom:14px; }
+      .quick { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:25px; }
+      .quick button,.church article { background:white; color:var(--navy); border:1px solid var(--line); text-align:left; padding:20px; border-radius:15px; }
+      .quick button { font-weight:700; display:flex; align-items:center; justify-content:space-between; gap:5px; }
+      .quick button:hover { border-color:var(--navy); }
+      .quick span { color:#564da0; }
+      .church { display:grid; grid-template-columns:1.15fr 1fr; gap:15px; margin-bottom:22px; }
+      .church h3 { font-size:21px; line-height:1.22; margin:8px 0; }
+      .church p { color:var(--muted); font-size:15px; }
+      .church a { color:#392f91; font-size:14px; font-weight:700; text-underline-offset:4px; }
+      .setup { margin:24px 0; color:var(--muted); font-size:14px; }
+      .setup summary { cursor:pointer; font-weight:700; }
+      @media(max-width:850px) {
+        .auth { grid-template-columns:minmax(0,1fr); padding:30px 6vw; gap:26px; align-content:center; }
+        .auth-hero,.auth-card { width:100%; max-width:540px; justify-self:center; }
+        .auth-hero h1 { font-size:clamp(32px,6.3vw,49px); margin-top:24px; }
+        .auth-hero h1 span { display:inline; margin-right:.2em; }
+        .auth-hero p { margin-top:12px; font-size:15px; }
+        .window svg { right:-230px; top:-90px; opacity:.38; }
+        .society { margin-top:18px; padding-top:13px; font-size:13px; }
+        .identity img { width:50px; height:50px; }
+      }
+      @media(max-width:640px) {
+        .church { grid-template-columns:1fr; }
+        .quick { gap:6px; }
+        .quick button { font-size:13px; padding:13px 5px; justify-content:center; }
+        .quick span { display:none; }
+        .about-hero { padding:18px; gap:12px; }
+        .about-hero img { width:50px; height:50px; }
+        .about-hero p { font-size:13px; }
+        .auth-card { padding:22px; }
+        .auth { padding:22px 5vw; gap:18px; }
+      }
+      @media(max-width:380px){.tabs {padding:0 5px;justify-content:space-between}.tabs button {font-size:13px;padding-inline:5px}}
     </style>
   </head>
   <body>
     <!-- ================= LOGIN / SIGN UP ================= -->
     <div id="authView" class="auth">
+      <div class="window" aria-hidden="true">
+        <svg viewBox="0 0 800 1040" fill="none">
+          <defs><linearGradient id="glass" x2=".6" y2="1"><stop stop-color="#695be4" stop-opacity=".67"/><stop offset="1" stop-color="#181554" stop-opacity=".05"/></linearGradient></defs>
+          <path fill="url(#glass)" d="M110 1040V500Q110 190 400 40Q690 190 690 500V1040Z"/>
+          <g stroke="#c4bcff" stroke-opacity=".32" stroke-width="1.5">
+          <path d="M72 1040V500Q72 170 400 5Q728 170 728 500V1040M110 1040V500Q110 190 400 40Q690 190 690 500V1040M400 40V1040M110 500H690M110 500Q400 310 690 500M110 500Q400 700 690 500M400 40Q155 480 400 820Q645 480 400 40M110 820Q110 580 400 500Q690 580 690 820"/>
+          </g>
+        </svg>
+      </div>
       <section class="auth-hero">
-        <img class="auth-logo" src="logo.jpg" alt="Rev. Ebmmc MYF logo" />
+        <div class="identity"><img class="auth-logo" src="logo.jpg" alt="" />
+          <div><strong>EBMMC MYF</strong><small>Methodist Youth Fellowship</small></div>
+        </div>
         <h1 id="authMotto"><span>We work.</span><span>We witness.</span><span>We worship.</span></h1>
-        <p id="authIntro">Rev. Ebmmc MYF. Log in to see notices, your attendance and who is in the fellowship.</p>
+        <p id="authIntro">Catch up on fellowship notices, register for programmes and keep track of your attendance and dues.</p>
+        <a class="society" href="https://mcg-accradiocese.org/societies/the-rev-ernest-bruce-memorial-society-adabraka-36" target="_blank" rel="noopener noreferrer"><small>ADABRAKA · ACCRA DIOCESE</small>Rev. Ernest Bruce Memorial Methodist Church</a>
       </section>
 
       <section class="auth-card">
+        <div class="kicker">Member portal</div>
+        <h2 id="authTitle">Welcome back</h2>
         <div class="seg" role="tablist">
-          <button type="button" id="showLogin" class="on" role="tab">Log in</button>
-          <button type="button" id="showSignup" role="tab">Sign up</button>
+          <button type="button" id="showLogin" aria-selected="true" class="on" role="tab">Log in</button>
+          <button type="button" id="showSignup" aria-selected="false" role="tab">Sign up</button>
         </div>
 
         <form id="loginForm">
           <label for="loginUser">Username</label>
           <input id="loginUser" autocomplete="username" autocapitalize="none" required />
           <label for="loginPass">Password</label>
-          <input id="loginPass" type="password" autocomplete="current-password" required />
+          <div class="pass-wrap"><input id="loginPass" type="password" autocomplete="current-password" required /><button type="button" aria-controls="loginPass" aria-label="Show password">Show</button></div>
           <button class="btn primary wide" id="loginBtn" type="submit">Log in</button>
         </form>
 
@@ -390,7 +475,7 @@
           <label for="suUser">Username</label>
           <input id="suUser" autocapitalize="none" required />
           <label for="suPass">Password (at least 6 characters)</label>
-          <input id="suPass" type="password" minlength="6" autocomplete="new-password" required />
+          <div class="pass-wrap"><input id="suPass" type="password" minlength="6" autocomplete="new-password" required /><button type="button" aria-controls="suPass" aria-label="Show password">Show</button></div>
           <label for="suPhone">Phone number</label>
           <input id="suPhone" type="tel" required />
           <label for="suLevel">Level or occupation (optional)</label>
@@ -414,7 +499,7 @@
           <div class="brand">
             <img src="logo.jpg" alt="" />
             <div>
-              <strong id="brandName">Rev. Ebmmc MYF</strong>
+              <strong id="brandName">EBMMC MYF</strong>
               <span id="whoamiRole"></span>
             </div>
           </div>
@@ -913,7 +998,20 @@
       }
 
       // ---------- Login and sign up ----------
+      function passwordVisibility(button, visible) {
+        $(button.getAttribute("aria-controls")).type = visible ? "text" : "password";
+        button.textContent = visible ? "Hide" : "Show";
+        button.setAttribute("aria-label", button.textContent + " password");
+      }
+      const revealButtons = document.querySelectorAll(".pass-wrap button");
+      revealButtons.forEach(b => b.addEventListener("click", () =>
+        passwordVisibility(b, $(b.getAttribute("aria-controls")).type === "password")));
+
       function showAuthTab(which) {
+        revealButtons.forEach(b => passwordVisibility(b, false));
+        $("authTitle").textContent = which === "login" ? "Welcome back" : "Join the fellowship";
+        $("showLogin").setAttribute("aria-selected", which === "login");
+        $("showSignup").setAttribute("aria-selected", which === "signup");
         $("loginForm").hidden = which !== "login";
         $("signupForm").hidden = which !== "signup";
         $("showLogin").classList.toggle("on", which === "login");
@@ -1430,11 +1528,15 @@
         box.appendChild(wrap);
       }
 
-      const DEFAULT_INTRO = "Rev. Ebmmc MYF. Log in to see notices, your attendance and who is in the fellowship.";
+      const DEFAULT_INTRO = "Catch up on fellowship notices, register for programmes and keep track of your attendance and dues.";
       const DEFAULT_MOTTO = ["We work.", "We witness.", "We worship."];
 
+      function fellowshipName(name) {
+        return !name || name === "Rev. Ebmmc MYF" ? "EBMMC MYF" : name;
+      }
+
       function applySiteText(info) {
-        const name = (info && info.short_name) || "Rev. Ebmmc MYF";
+        const name = fellowshipName(info && info.short_name);
         $("brandName").textContent = name;
         document.title = name;
         const lines = ((info && info.motto) || "").split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 3);
@@ -1449,7 +1551,7 @@
             h.appendChild(span);
           });
         }
-        $("authIntro").textContent = (info && info.intro_text) || DEFAULT_INTRO;
+        $("authIntro").textContent = info && info.intro_text && info.intro_text !== "Rev. Ebmmc MYF. Log in to see notices, your attendance and who is in the fellowship." ? info.intro_text : DEFAULT_INTRO;
       }
 
       function fillSiteForm(info) {
@@ -3092,7 +3194,22 @@
 
         add(h("div", { class: "about-hero" },
           h("img", { src: "logo.jpg", alt: "" }),
-          h("div", {}, h("h3", {}, a.name), a.motto.length ? h("p", {}, a.motto.join("  \u2022  ")) : null)));
+          h("div", {}, h("h3", {}, fellowshipName(a.name)), a.motto.length ? h("p", {}, a.motto.join("  \u2022  ")) : null)));
+
+        add(h("div", { class: "quick" },
+          [["notices", "Notices"], ["programs", "Programs"], ["mydues", "My dues"]].map(([tab, label]) =>
+            h("button", { type: "button", onclick: () => showTab(tab) }, label, h("span", { "aria-hidden": "true" }, "→")))));
+        const source = (href, label) => h("a", { href, target: "_blank", rel: "noopener noreferrer" }, label + "");
+        add(h("div", { class: "church" },
+          h("article", {}, h("div", { class: "kicker" }, "Our church"),
+            h("h3", {}, "Rev. Ernest Bruce Memorial Methodist Church"),
+            h("p", {}, "Our church began in 1919 as Adabraka Methodist Church. S. B. Addy laid its foundation stone. Today, we gather here as the Methodist Youth Fellowship."),
+            source("https://www.graphic.com.gh/features/features/ghana-news-rev-ernest-bruce-memorial-methodist-church-celebrates-centenary-anniversary.html", "Read the centenary story")),
+          h("article", {}, h("div", { class: "kicker" }, "Church worship · Adabraka"),
+            h("h3", {}, "8:30 am – 10:30 am"),
+            h("p", {}, "English, Ga and Akan"),
+            h("p", {}, "For MYF meeting times, check fellowship notices."),
+            source("https://mcg-accradiocese.org/societies/the-rev-ernest-bruce-memorial-society-adabraka-36", "Accra Diocese directory"))));
 
         const story = pics("story");
         if (a.about_text || story.length) {
@@ -3157,7 +3274,8 @@
         } else missing.push("Meetings and contact");
 
         if (staff && missing.length) {
-          add(emptyState("Still empty: " + missing.join(", "), "Add them in Settings, About page. Members only see the parts that have something in them."));
+          add(h("details", { class: "setup" }, h("summary", {}, "Complete the fellowship profile"),
+            h("p", {}, missing.join(" · ")), h("button", { type: "button", class: "btn line", onclick: () => showTab("settings") }, "Open settings")));
         }
       }
 
@@ -3615,6 +3733,7 @@
 
       // ---------- Show / hide password ----------
       document.querySelectorAll('input[type="password"]').forEach((input) => {
+        if (input.closest(".pass-wrap")) return;
         const wrap = document.createElement("div");
         wrap.className = "pw-wrap";
         input.parentNode.insertBefore(wrap, input);
