@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EBMMC MYF · Adabraka</title><style>
+*{box-sizing:border-box}body{margin:0;overflow-wrap:anywhere}button{cursor:pointer}
+#front{background:#fbf9f3;color:#141937;font:16px/1.6 Arial,sans-serif}
+#front :is(h1,h2,p,figure){margin:0}
+#front header,#front section,#front footer{max-width:1210px;margin:auto;padding:50px 5%}
+#front header,#front nav,.fr-row{display:flex;align-items:center;gap:22px;justify-content:space-between;flex-wrap:wrap}
+#front header{position:static;padding-block:20px;background:transparent;color:inherit;box-shadow:none}
+#front a{color:inherit;font-weight:600;font-size:14px;text-decoration:none}
+#front a:hover{text-decoration:underline}
+#front .mark{display:flex;align-items:center;gap:10px;line-height:1.2;font-size:17px}
+.mark img{width:48px;border-radius:50%}
+#front small,#panel-start small{display:block;font:bold 11px/1.6 Arial;letter-spacing:1.6px;text-transform:uppercase}
+#front .go,.backhome{border:0;border-radius:5px;background:#191947;color:white;padding:13px 19px;font:bold 14px Arial}
+#front .ink{background:#141940;color:white}
+#front .cover,#front .pair{display:grid;grid-template-columns:40% 56%;align-items:center;gap:4%}
+#front .cover{padding-block:36px}
+#front h1{font:bold clamp(45px,6vw,80px)/.98 Georgia;letter-spacing:-.05em;color:white;margin:18px 0}
+#front h1 i,.ink small{color:#ffcf45}
+#front h2,#panel-start h2{font:normal clamp(32px,4vw,48px)/1.09 Georgia;letter-spacing:-.04em;color:inherit;margin:10px 0 18px}
+#front p{max-width: 50ch;margin:12px 0 20px}
+#front .ink .go{background:#ffcf45;color:#161838}
+#front .frame{padding:0;border:0;background:none;display:block;width:100%;cursor:zoom-in}
+#front .frame img{display:block;width:100%;border-radius:5px}
+#front .cover figure{position:relative}
+#front .arrows{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:13px}
+.arrows span{margin-right:auto}
+.arrows button{background:none;color:white;border:1px solid #ffffff70;width:38px;height:38px;border-radius:50%}
+#front .pair{border-top:1px solid #d9d5cb}
+#front .line{padding:16px 0;border-bottom:1px solid #d9d5cb}
+#front .line b{display:block;font: bold 22px Georgia}
+#front .photos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#front footer{overflow-wrap:anywhere}
+#front footer a{color:#ffcf45}
+@media(max-width:840px){#front nav{order:3;width:100%;gap:10px}#front .cover,#front .pair{grid-template-columns:1fr;gap:24px}#front section{padding-block:32px}#front .photos{grid-template-columns:1fr 1fr}#front header{gap:12px}#front .mark{font-size:14px}.mark img{width:38px}#front .go{padding:12px}#front nav a{font-size:12px}#panel-start .summarylinks{grid-template-columns:1fr;gap:4px}}
+
+#front a.go{display:inline-block;color:white}#front .ink a.go{color:#18183c}
+.crest{text-align:center}.crest img{width:min(55%,245px);border-radius:50%}.crest strong{display:block;font:italic 32px Georgia;color:#ffcf45}
+.portrait{max-width:100%;max-height:310px}dialog{max-width:95vw;border:0}dialog img{display:block;max-width:85vw;max-height:75vh}
+#front .cover .frame img{aspect-ratio:4/3;object-fit:contain}
+</style></head><body><div id="front">
+<header><a class="mark" href="#front"><img src="/logo.jpg" alt=""><div>EBMMC MYF<small>Adabraka</small></div></a>
+<nav><a href="#identity">About us</a><a href="#teamphoto">Executive team</a><a href="#programmes">Programmes</a>{% if gallery %}<a href="#album">Gallery</a>{% endif %}<a href="#visit">Visit us</a></nav>
+<a class="go" href="/portal/">Member login</a></header>
+<div class="ink"><section class="cover"><div><small>Methodist Youth Fellowship · Accra</small>
+<h1>We work.<br>We witness.<br><i>We worship.</i></h1>
+<p>Welcome to the youth fellowship of Rev. Ernest Bruce Memorial Methodist Church in Adabraka.</p>
+<a class="go" href="#visit">Plan a visit ↓</a></div>
+{% if gallery %}<figure><button class="frame" id="featured"><img id="mainshot" src="{{ gallery.0.picture.url }}" alt="MYF members in anniversary shirts"></button><figcaption class="arrows"><span id="caption"></span><button id="prev" aria-label="Previous photo">←</button><button id="next" aria-label="Next photo">→</button></figcaption></figure>{% else %}<div class="crest"><img alt="MYF crest" src="/logo.jpg"><strong>We! One!</strong></div>{% endif %}</section></div>
+{% for item in welcome %}<section class="pair"><div><small>From the chairman</small><h2>{{ item.title }}</h2></div><div>{{ item.body|linebreaks }}</div></section>{% endfor %}
+<section class="pair" id="identity"><div><small>About our fellowship</small><h2>We! One!</h2><p>That’s our greeting. Whether you’ve grown up in the church or you’re joining us for the first time, you’re part of the conversation.</p><p>Our church began in 1919 as Adabraka Methodist Church. Today, MYF brings young people together here for prayer, friendship and service.</p></div>
+<div><div class="line"><b>We work.</b>Help organise a programme or lend a hand to someone in the congregation.</div><div class="line"><b>We witness.</b>Invite a friend and share what your faith means to you.</div><div class="line"><b>We worship.</b>Pray, sing and explore Scripture with other young people.</div></div></section>
+{% for item in history %}{% include "story.html" %}{% endfor %}
+{% for item in vision %}{% include "story.html" %}{% endfor %}
+{% for item in mission %}{% include "story.html" %}{% endfor %}
+{% for item in anthem %}{% include "story.html" %}{% endfor %}
+<section id="programmes"><small>What's on</small><h2>Upcoming programmes</h2>
+{% for item in event %}<article class="line"><small>{{ item.date|date:"l, j F Y" }}</small><b>{{ item.title }}</b>{{ item.body|linebreaks }}</article>
+{% empty %}Contact the executive team for the next meeting date. <a href="#visit">Get in touch ↓</a>{% endfor %}</section>
+<section id="teamphoto" class="pair"><div><small>Leadership</small><h2>Our executives</h2><p>Planning your first visit or looking for a way to serve? Our executive team can put you in touch with the right person.</p><a href="mailto:rebmmcmyfbranch@gmail.com">Email the team ↗</a></div><div>{% for item in leader %}<article class="line">{% if item.picture %}<img class="portrait" src="{{ item.picture.url }}" alt="{{ item.title }}">{% endif %}<b>{{ item.title }}</b>{{ item.body|linebreaks }}</article>{% empty %}<a href="mailto:rebmmcmyfbranch@gmail.com">rebmmcmyfbranch@gmail.com</a>{% endfor %}</div></section>
+{% if gallery %}<section id="album"><small>Fellowship gallery</small><h2>Life at MYF</h2><div class="photos" id="snaps">{% for item in gallery %}<button class="frame"><img loading="lazy" src="{{ item.picture.url }}" alt="{{ item.title }}"></button>{% endfor %}</div></section>{% endif %}
+<div class="ink"><footer id="visit"><small>Adabraka · Accra</small><h2>Come worship with us</h2><p>Rev. Ernest Bruce Memorial Methodist Church<br>Church service · 8:30 am – 10:30 am · English, Ga and Akan</p>{% for item in visit %}<h3>{{ item.title }}</h3>{{ item.body|linebreaks }}{% empty %}<p>For the next MYF meeting or youth programme, contact the executive team. Members can also check notices in the portal.</p>{% endfor %}<div class="fr-row"><a href="mailto:rebmmcmyfbranch@gmail.com?subject=Joining%20EBMMC%20MYF">rebmmcmyfbranch@gmail.com ↗</a><a href="https://www.facebook.com/profile.php?id=100095421588791">Facebook ↗</a><a class="go" href="/portal/?join=1">Join the fellowship</a></div></footer></div></div>
+
+{% if gallery %}<dialog id="zoom"><form method="dialog"><button>Close</button></form><img alt=""><p></p></dialog>
+<script>
+const slides=[...document.querySelectorAll('#snaps img')],main=document.querySelector('#mainshot'),zoom=document.querySelector('#zoom');
+let pos=0;
+function showSlide(i){
+ pos=(i+slides.length)%slides.length;
+ main.src=slides[pos].src;
+ main.alt=slides[pos].alt;
+ document.querySelector('#caption').textContent=(pos+1)+' / '+slides.length+' · '+main.alt;
+}
+showSlide(0);
+document.querySelector('#next').onclick=()=>showSlide(pos+1);
+document.querySelector('#prev').onclick=()=>showSlide(pos-1);
+document.querySelectorAll('.frame').forEach(button=>button.onclick=()=>{
+ const photo=button.querySelector('img');
+ zoom.querySelector('img').src=photo.src;
+ zoom.querySelector('p').textContent=photo.alt;
+ zoom.showModal();
+});
+</script>{% endif %}</body></html>

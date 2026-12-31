@@ -1,3 +1,4 @@
+from accounts.public import landing, publish
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
@@ -18,9 +19,13 @@ def logo(request):
 
 
 urlpatterns = [
-    path("", homepage),
+    path("", landing),
+    path("portal/", homepage),
+    path("api/public-entries/", publish),
+    path("api/public-entries/<int:pk>/", publish),
     path("index.html", homepage),
     path("logo.jpg", logo),
+    path("portal/logo.jpg", logo),
     path("admin/", admin.site.urls),
     path("api/", include("accounts.urls")),
 ]

@@ -5,7 +5,7 @@ from rest_framework.test import APIClient
 
 class HomepageTests(TestCase):
     def test_homepage_and_logo(self):
-        for url in ("/", "/index.html"):
+        for url in ("/portal/", "/index.html"):
             response = self.client.get(url)
             self.assertEqual(response.status_code, 200)
             self.assertIn(b'"/api"', b"".join(response.streaming_content))
@@ -51,3 +51,41 @@ class MembershipTests(TestCase):
         self.profile.user.is_active = False
         self.profile.user.save()
         self.assertEqual(self.staff.post(self.approve).status_code, 409)
+
+
+class PublicPageTests(TestCase):
+    url = "/api/public-entries/"
+
+    def setUp(self):
+        self.api = APIClient()
+        self.user = User.objects.create_user("editor")
+        self.user.profile.status = "approved"
+        self.user.profile.save()
+
+    def test_separation(self):
+        from .models import SiteSettings
+        site = SiteSettings.get()
+        site.about_text = "PRIVATE_STORY"
+        site.save()
+        page = self.client.get("/")
+        self.assertNotContains(page, "PRIVATE_STORY")
+        self.assertContains(page, "/portal/")
+        self.assertIn(self.api.get(self.url).status_code, [401, 403])
+        self.api.force_authenticate(self.user)
+        self.assertEqual(self.api.get(self.url).status_code, 403)
+        self.assertEqual(self.api.post(self.url, {}).status_code, 403)
+
+    def test_publication(self):
+        self.user.profile.role = "chairman"
+        self.user.profile.save()
+        self.api.force_authenticate(self.user)
+        data = {"kind": "event", "title": "<Demo>", "date": "2099-12-31"}
+        self.assertEqual(self.api.post(self.url, data).status_code, 400)
+        data["confirm"] = "yes"
+        response = self.api.post(self.url, data)
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(self.client.get("/"), "&lt;Demo&gt;")
+        detail = self.url + str(response.data["id"]) + "/"
+        self.assertEqual(self.api.post(detail, dict(data, date="2001-01-01")).status_code, 200)
+        self.assertNotContains(self.client.get("/"), "&lt;Demo&gt;")
+        self.assertEqual(self.api.delete(detail).status_code, 204)

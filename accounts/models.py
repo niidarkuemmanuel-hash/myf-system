@@ -243,3 +243,20 @@ class Leader(models.Model):
 
     def __str__(self):
         return f"{self.name} ({self.position})"
+
+
+class PublicEntry(models.Model):
+    TYPES = [
+        ("welcome", "Chairman's welcome"), ("history", "History"),
+        ("mission", "Mission"), ("vision", "Vision"), ("anthem", "Anthem"),
+        ("leader", "Executive"), ("event", "Programme"), ("gallery", "Gallery"),
+        ("visit", "Meeting information"),
+    ]
+    kind = models.CharField(max_length=12, choices=TYPES)
+    title = models.CharField(max_length=120)
+    body = models.TextField(blank=True, max_length=4000)
+    date = models.DateField(null=True, blank=True)
+    picture = models.ImageField(upload_to="public/", blank=True)
+
+    class Meta:
+        ordering = ["-id"]
