@@ -209,8 +209,15 @@ def approve(request, profile_id):
         profile = Profile.objects.get(id=profile_id)
     except Profile.DoesNotExist:
         return Response({"error": "Not found."}, status=status.HTTP_404_NOT_FOUND)
-    profile.status = "approved"
-    profile.save()
+    updated = Profile.objects.filter(
+        pk=profile_id, status="pending", user__is_active=True
+    ).update(status="approved")
+    if not updated:
+        return Response(
+            {"error": "Only active, pending sign-ups can be approved."},
+            status=status.HTTP_409_CONFLICT,
+        )
+    profile.refresh_from_db()
     return Response(ProfileFullSerializer(profile).data)
 
 

@@ -828,7 +828,8 @@
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <script>
-      const API = "http://127.0.0.1:8000/api";
+      // Use the same server as the page, except when opening the HTML file directly.
+      const API = location.protocol === "file:" ? "http://127.0.0.1:8000/api" : "/api";
       let token = localStorage.getItem("myfToken");
       let me = null;
       try { me = JSON.parse(localStorage.getItem("myfMe")); } catch (e) {}
