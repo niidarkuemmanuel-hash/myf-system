@@ -414,11 +414,12 @@ def my_attendance(request):
         )
     profile = request.user.profile
     records = AttendanceRecord.objects.all()
+    present_ids = set(profile.attended.values_list("pk", flat=True))
     rows = [
         {
             "event": r.event,
             "date": r.date,
-            "present": r.present.filter(id=profile.id).exists(),
+            "present": r.pk in present_ids,
         }
         for r in records
     ]

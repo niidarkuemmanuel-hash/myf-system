@@ -274,7 +274,7 @@
       .tabs .more-menu button.active { background: var(--paper); color: var(--navy); box-shadow: inset 3px 0 0 var(--navy); }
       .tabs .more-menu button.active::after { display: none; }
       .tabs .more-menu button.show-sm { display: none; }
-      @media (max-width: 520px) {
+      @media (max-width: 720px) {
         .tabs > button.hide-sm { display: none; }
         .tabs .more-menu button.show-sm { display: block; }
         .tabs button { padding-left: 10px; padding-right: 10px; }
@@ -333,7 +333,7 @@
       .leader-card .pos { margin: 6px 12px 0; align-self: flex-start; background: var(--yellow); color: var(--ink); font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 99px; }
       .ld-thumb { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; }
       .more-group.show-sm { display: none; }
-      @media (max-width: 520px) { .more-group.show-sm { display: block; } }
+      @media (max-width: 720px) { .more-group.show-sm { display: block; } }
       .brand { cursor: pointer; }
       .team-row { margin-top: 14px; }
       .team-row select { margin-top: 6px; }
@@ -457,6 +457,22 @@ button.memory {display:block;background:#191747;border:0;padding:0;overflow:hidd
 .officers h3 {font-size:28px;letter-spacing:-1px}
 .officers a {font-size:14px;color:inherit;text-decoration:underline}
 @media(max-width:760px){.officers{grid-template-columns:1fr}}
+
+#panel-home .greeting{background:#171941;color:white;padding:30px;border-radius:16px;margin-bottom:18px;border-bottom:4px solid #f6cd53}
+#panel-home h2{color:inherit;font-size:clamp(28px,4vw,40px);margin:6px 0;overflow-wrap:anywhere}
+#panel-home small{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.greeting small{color:#ffda70}
+#panel-home .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#panel-home .tile{display:block;background:white;border:1px solid #dddfea;border-radius:14px;padding:22px;color:#191948;text-align:left;overflow-wrap:anywhere;line-height:1.5}
+#panel-home .tile:last-child{grid-column:1/-1}
+#panel-home .tile:hover{border-color:#665bb4}
+.tile strong{display:block;font-size:25px;line-height:1.25;margin:10px 0}
+.tile span{display:block;font-size:14px;color:#515773;font-weight:400}
+.tile progress{accent-color:#392d85;width:100%;height:14px;margin-top:12px}
+#panel-home .quick{margin:18px 0}
+#birthdayForm input[type=checkbox]{width:auto}
+@media(max-width:620px){#panel-home .tiles{grid-template-columns:1fr}#panel-home .tile,#panel-home .greeting{padding:17px}}
+@media(max-width:430px){#tabs .more-btn{max-width:84px;padding-inline:4px}#moreLabel{overflow:hidden;text-overflow:ellipsis}#tabs>button{padding-inline:5px;font-size:13px}}
 </style>
   </head>
   <body>
@@ -536,7 +552,8 @@ button.memory {display:block;background:#191747;border:0;padding:0;overflow:hidd
           </div>
         </div>
         <nav class="tabs" id="tabs" role="tablist" aria-label="Main">
-          <button type="button" data-tab="about" role="tab">About us</button>
+          <button type="button" data-tab="home" role="tab">Home</button>
+          <button type="button" class="hide-sm" data-tab="about" role="tab">About us</button>
           <button type="button" data-tab="notices" role="tab">Notices</button>
           <button type="button" data-tab="members" role="tab">Members</button>
           <button type="button" data-tab="programs" role="tab" class="hide-sm">Programs</button>
@@ -552,7 +569,7 @@ button.memory {display:block;background:#191747;border:0;padding:0;overflow:hidd
                 <button type="button" data-tab="settings">Settings</button>
               </div>
               <div class="more-group show-sm">
-                <div class="more-title">Fellowship</div>
+                <div class="more-title">Fellowship</div><button type="button" data-tab="about">About us</button>
                 <button type="button" data-tab="programs">Programs</button>
                 <button type="button" data-tab="attendance">Attendance</button>
               </div>
@@ -570,7 +587,12 @@ button.memory {display:block;background:#191747;border:0;padding:0;overflow:hidd
 
       <main>
         <!-- Notices -->
-        <section class="panel" id="panel-notices">
+        <section class="panel" id="panel-home" hidden>
+  <div class="greeting"><small>EBMMC MYF · Adabraka</small><h2 id="salute"></h2>We work. We witness. We worship.</div>
+  <div class="tiles" id="overview" aria-live="polite"></div>
+  <div class="quick" id="homeLinks"></div>
+</section>
+<section class="panel" id="panel-notices" hidden>
           <div class="panel-head">
             <h2>Notices</h2>
             <button id="postToggle" class="btn primary staff-only" type="button">Post a notice</button>
@@ -786,6 +808,18 @@ button.memory {display:block;background:#191747;border:0;padding:0;overflow:hidd
             </form>
           </div>
 
+          <div class="sheet" id="birthdayBox">
+            <h3>My birthday</h3>
+            <p>Only the day and month are stored. Sharing is optional. Approved members see your name and birthday up to seven days ahead.</p>
+            <form id="birthdayForm">
+              <fieldset id="birthdayFields" disabled style="border:0;padding:0;margin:0">
+                <label for="birthMonth">Month</label><select id="birthMonth" required><option value="">Select month</option></select>
+                <label for="birthDay">Day</label><input id="birthDay" type="number" min="1" max="31" required>
+                <label><input id="birthShare" type="checkbox"> Show my birthday to approved members</label>
+                <div class="row-actions"><button class="btn primary">Save birthday</button><button type="button" class="btn" id="forgetBirthday">Remove birthday</button></div>
+              </fieldset>
+            </form>
+          </div>
           <div class="sheet">
             <h3>Change my password</h3>
             <form id="passwordForm">
@@ -1116,6 +1150,10 @@ button.memory {display:block;background:#191747;border:0;padding:0;overflow:hidd
       });
 
       function logout() {
+        homeVersion++;
+        $("birthdayForm").reset();
+        $("overview").replaceChildren();
+        $("salute").textContent="";
         $("publicEditor").open=false; pubForm.reset(); $("pubList").replaceChildren();
         token = null;
         me = null;
@@ -1145,6 +1183,10 @@ button.memory {display:block;background:#191747;border:0;padding:0;overflow:hidd
         if (name === "mydues") {
           loadMyDues().catch((e) => toast(e.message, true));
         }
+        if(name==="home") drawHome();
+        if(name==="attendance") loadMyAttendance().catch(e=>toast(e.message,true));
+        if(name==="notices") loadAnnouncements().catch(e=>toast(e.message,true));
+        if(name==="settings") birthdaySettings();
         updateMoreButton(name);
         if (name === "team") loadMembers().catch((e) => toast(e.message, true));
         if (name === "about") loadAbout().catch((e) => toast(e.message, true));
@@ -1168,12 +1210,12 @@ button.memory {display:block;background:#191747;border:0;padding:0;overflow:hidd
         document.querySelectorAll(".staff-only").forEach((el) => { el.hidden = !isStaff(); });
         document.querySelectorAll(".treasurer-only").forEach((el) => { el.hidden = !(me && me.role === "treasurer"); });
         if (!$("eventDate").value) $("eventDate").value = new Date().toISOString().slice(0, 10);
-        showTab("about");
+        showTab("home");
         await loadAll();
       }
 
       async function loadAll() {
-        const jobs = [loadGroups, loadAnnouncements, loadMembers, loadMyAttendance];
+        const jobs = [loadGroups, loadMembers];
         if (isStaff()) jobs.push(loadPending, loadAttendance);
         for (const job of jobs) {
           try { await job(); } catch (err) { console.error(err); }
@@ -3174,7 +3216,7 @@ button.memory {display:block;background:#191747;border:0;padding:0;overflow:hidd
       // ---------- Menu and About page ----------
       const MORE_TABS = ["team", "mydues", "settings", "approvals", "dashboard", "dues"];
       const MORE_LABELS = { team: "Admin team", mydues: "My dues", settings: "Settings", about: "About us", approvals: "Approvals", dashboard: "Dashboard", dues: "Dues", attendance: "Attendance", programs: "Programs" };
-      const smallScreen = window.matchMedia("(max-width: 520px)");
+      const smallScreen = window.matchMedia("(max-width: 720px)");
       let currentTab = "notices";
 
       function closeMoreMenu() {
@@ -3184,7 +3226,7 @@ button.memory {display:block;background:#191747;border:0;padding:0;overflow:hidd
 
       function updateMoreButton(name) {
         currentTab = name;
-        const inMore = MORE_TABS.indexOf(name) !== -1 || (smallScreen.matches && (name === "attendance" || name === "programs"));
+        const inMore = MORE_TABS.indexOf(name) !== -1 || (smallScreen.matches && (name === "attendance" || name === "programs" || name === "about"));
         $("moreBtn").classList.toggle("active", inMore);
         $("moreLabel").textContent = inMore ? MORE_LABELS[name] : "More";
         closeMoreMenu();
@@ -3570,7 +3612,7 @@ button.memory {display:block;background:#191747;border:0;padding:0;overflow:hidd
         });
       });
 
-      document.querySelector(".brand").addEventListener("click", () => showTab("about"));
+      document.querySelector(".brand").addEventListener("click", () => showTab("home"));
 
       // ---------- Admin team (treasurer only) ----------
       function renderAdminTeam() {
@@ -3866,6 +3908,88 @@ button.memory {display:block;background:#191747;border:0;padding:0;overflow:hidd
         finally { $("publishBtn").disabled=false; }
       };
       if (new URLSearchParams(location.search).get("join")==="1") showAuthTab("signup");
+
+      let homeVersion = 0;
+      const monthNames = Array.from({length:12},(_,i)=>new Date(2000,i,1).toLocaleString("en-GB",{month:"long"}));
+      monthNames.forEach((name,i)=>$("birthMonth").add(new Option(name,String(i+1))));
+      async function birthdaySettings(options={}) {
+        const session = token;
+        $("birthdayFields").disabled=true;
+        try {
+          const {mine}=await api("/birthdays/",options);
+          if(!session || session!==token) return;
+          $("birthMonth").value=mine?.month || "";
+          $("birthDay").value=mine?.day || "";
+          $("birthShare").checked=!!mine?.shared;
+          $("forgetBirthday").hidden=!mine;
+          if(options.method) toast(mine?"Birthday saved.":"Birthday removed.");
+        } catch(e) { toast(e.message,true); }
+        finally { $("birthdayFields").disabled=false; }
+      }
+      $("birthdayForm").onsubmit=e=>{
+        e.preventDefault();
+        birthdaySettings({method:"POST",body:JSON.stringify({
+          day:Number($("birthDay").value),month:Number($("birthMonth").value),shared:$("birthShare").checked
+        })});
+      };
+      $("forgetBirthday").onclick=()=>birthdaySettings({method:"DELETE"});
+      function drawHome(){
+        const version=++homeVersion;
+        $("salute").textContent="Welcome, "+(me.full_name.trim().split(/\s+/)[0]||"friend")+".";
+        $("overview").replaceChildren();
+        $("homeLinks").replaceChildren(...[["about","About us"],["members","Members"],["settings","My profile"]].map(([tab,label])=>
+          h("button",{type:"button",onclick:()=>showTab(tab)},label)));
+        function tile(path,tab,title,render){
+          const button=h("button",{type:"button",class:"tile",onclick:()=>{
+            showTab(tab);
+            if(path==="birthdays") $("birthdayBox").scrollIntoView({block:"center"});
+          }},h("small",{},title+" ↗"),h("span",{},"Loading…"));
+          $("overview").append(button);
+          api("/"+path+"/").then(data=>{
+            if(version!==homeVersion) return;
+            const [value,details,progress]=render(data);
+            button.lastChild.remove();
+            button.append(h("strong",{},value));
+            details.forEach(line=>button.append(h("span",{},line)));
+            if(progress!=null) button.append(h("progress",{max:100,"aria-label":title}));
+            if(progress!=null) button.lastChild.value=progress;
+          }).catch(()=>{if(version===homeVersion) button.lastChild.textContent="Could not load. Open for details.";});
+        }
+        tile("my-attendance","attendance","Attendance",a=>{
+          if(!a.total_meetings) return ["No meetings yet",["Your attendance will appear here."]];
+          const percent=Math.round(100*a.attended/a.total_meetings);
+          const recent=a.records.slice(0,5);
+          return [percent+"%",[a.attended+" of "+a.total_meetings+" recorded meetings",
+            "Present at "+recent.filter(r=>r.present).length+" of the last "+recent.length],percent];
+        });
+        tile("my-dues","mydues","Outstanding dues",d=>{
+          const amount=Number(d.total_balance);
+          const latest=d.items.flatMap(item=>item.payments).filter(p=>p.method!=="waived")
+            .sort((a,b)=>b.paid_on.localeCompare(a.paid_on))[0];
+          return [d.items.length?money(amount):"No dues assigned",
+            [money(d.total_paid)+" paid in total",latest?"Last payment · "+money(latest.amount)+" on "+formatDay(latest.paid_on):"No payments recorded"]];
+        });
+        tile("announcements","notices","Latest notice",items=>items.length?
+          [items[0].title,[(items[0].message||"").slice(0,145)]]:["No notices yet",["Check back for updates."]]);
+        tile("forms","programs","Programmes",items=>{
+          const open=items.filter(f=>f.open_now&&!f.submitted);
+          return [open.length?open.length+" open for registration":"View programmes",
+            open.length?open.slice(0,3).map(f=>f.title):[items.filter(f=>f.submitted).length+" registered"]];
+        });
+        tile("birthdays","settings","Birthday reminders",data=>{
+          const lines=data.upcoming.map(p=>p.name+" · "+(p.date===data.today?"Today":formatDay(p.date)));
+          const own=data.mine;
+          if(own){
+            const today=new Date(data.today+"T00:00:00");
+            for(let i=0;i<=7;i++){
+              if(today.getMonth()+1===own.month&&today.getDate()===own.day)
+                lines.unshift(i?"Your birthday · "+own.day+" "+monthNames[own.month-1]:"Happy birthday!");
+              today.setDate(today.getDate()+1);
+            }
+          }
+          return ["Today and the next 7 days",lines.length?lines:[own?"No upcoming birthdays.":"Add your birthday in Settings."]];
+        });
+      }
       // ---------- Start ----------
       loadSite();
       loadGroups();

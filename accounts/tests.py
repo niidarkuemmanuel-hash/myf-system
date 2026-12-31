@@ -89,3 +89,41 @@ class PublicPageTests(TestCase):
         self.assertEqual(self.api.post(detail, dict(data, date="2001-01-01")).status_code, 200)
         self.assertNotContains(self.client.get("/"), "&lt;Demo&gt;")
         self.assertEqual(self.api.delete(detail).status_code, 204)
+
+
+class BirthdayTests(TestCase):
+    path = "/api/birthdays/"
+
+    def setUp(self):
+        self.api = APIClient()
+        self.owner = User.objects.create_user("first")
+        self.friend = User.objects.create_user("second")
+        for member in (self.owner, self.friend):
+            member.profile.status = "approved"
+            member.profile.full_name = member.username
+            member.profile.save()
+        self.api.force_authenticate(self.owner)
+
+    def test_opt_in_and_removal(self):
+        from datetime import date
+        from unittest.mock import patch
+        values = {"month": 1, "day": 2}
+        with patch("accounts.birthdays.timezone.localdate", return_value=date(2026, 12, 31)):
+            self.assertFalse(self.api.post(self.path, values, format="json").data["mine"]["shared"])
+            self.api.force_authenticate(self.friend)
+            self.assertEqual(self.api.get(self.path).data["upcoming"], [])
+            self.api.force_authenticate(self.owner)
+            self.api.post(self.path, dict(values, shared=True), format="json")
+            self.api.force_authenticate(self.friend)
+            self.assertEqual(self.api.get(self.path).data["upcoming"],
+                             [{"name": "first", "date": date(2027, 1, 2)}])
+            self.owner.profile.status = "removed"
+            self.owner.profile.save()
+            self.assertEqual(self.api.get(self.path).data["upcoming"], [])
+            self.api.force_authenticate(self.owner)
+            self.assertEqual(self.api.get(self.path).status_code, 403)
+
+    def test_february_and_delete(self):
+        self.assertEqual(self.api.post(self.path, {"month": 2, "day": 30}, format="json").status_code, 400)
+        self.assertEqual(self.api.post(self.path, {"month": 2, "day": 29}, format="json").status_code, 200)
+        self.assertIsNone(self.api.delete(self.path).data["mine"])

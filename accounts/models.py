@@ -260,3 +260,10 @@ class PublicEntry(models.Model):
 
     class Meta:
         ordering = ["-id"]
+
+
+class Birthday(models.Model):
+    profile = models.OneToOneField(Profile, on_delete=models.CASCADE)
+    month = models.PositiveSmallIntegerField()
+    day = models.PositiveSmallIntegerField()
+    shared = models.BooleanField(default=False)
